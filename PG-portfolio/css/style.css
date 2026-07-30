@@ -1,0 +1,62 @@
+/* ============================================================
+   Pidam Gallery Portfolio - Canvaデザインそのまま表示版
+   ページ画像を縦に並べるだけのシンプルな構成。
+   デザインの作り直しは行わず、元のCanvaページ画像を尊重しています。
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #1a1a1a; /* ページ間にわずかに見える背景色 */
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+}
+
+/* ページ全体をまとめるコンテナ:
+   PCでは中央寄せ + 最大幅、スマホでは画面幅いっぱい */
+.page-stack {
+  max-width: 1040px;   /* PCでの最大幅。画像は元が16:9なので大きすぎない値に。 */
+  margin: 0 auto;
+  background: #fff;
+}
+
+/* 各ページ（1枚の画像 or 画像+動画オーバーレイ） */
+.page {
+  position: relative;
+  display: block;
+  line-height: 0;           /* img下の隙間を除去 */
+  margin-bottom: 2px;       /* ページ間の余白は最小限に */
+}
+.page:last-child { margin-bottom: 0; }
+
+.page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 動画オーバーレイ（元画像内の該当位置にピタリと重なるよう
+   PDF上の画像配置座標から算出したパーセンテージで配置） */
+.video-hotspot {
+  position: absolute;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-hotspot video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* レスポンシブ: スマホでは画面幅いっぱいに縮小表示 */
+@media (max-width: 1040px) {
+  .page-stack {
+    max-width: 100%;
+  }
+}
