@@ -102,17 +102,20 @@
 }
 
 .about-copy .desktop-break { display: none; }
+.about-copy .intro-ending { white-space: nowrap; }
 
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 1024px) {
   .about-main { container-type: inline-size; }
 
-  @container (min-width: 724px) {
-    .about-copy {
-      max-width: 780px;
-      grid-template-columns: minmax(0, 25fr) minmax(0, 29fr);
-      column-gap: clamp(20px, calc(100cqw - 704px), 50px);
-    }
+  .about-copy {
+    max-width: 780px;
+    grid-template-columns: minmax(325px, 25fr) minmax(0, 29fr);
+    column-gap: clamp(20px, calc(100cqw - 704px), 50px);
+  }
 
+  .about-copy p:first-child .desktop-break { display: revert; }
+
+  @container (min-width: 724px) {
     .about-copy .desktop-break { display: revert; }
   }
 }
