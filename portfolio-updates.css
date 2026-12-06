@@ -109,14 +109,17 @@
 
   .about-copy {
     max-width: 780px;
-    grid-template-columns: minmax(325px, 25fr) minmax(0, 29fr);
-    column-gap: clamp(20px, calc(100cqw - 704px), 50px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
 
-  .about-copy p:first-child .desktop-break { display: revert; }
+  .about-copy .desktop-break { display: revert; }
 
   @container (min-width: 724px) {
-    .about-copy .desktop-break { display: revert; }
+    .about-copy {
+      grid-template-columns: minmax(0, 25fr) minmax(0, 29fr);
+      column-gap: clamp(20px, calc(100cqw - 704px), 50px);
+    }
   }
 }
 
