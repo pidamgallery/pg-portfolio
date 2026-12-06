@@ -101,6 +101,22 @@
   outline-offset: 3px;
 }
 
+.about-copy .desktop-break { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .about-main { container-type: inline-size; }
+
+  @container (min-width: 724px) {
+    .about-copy {
+      max-width: 780px;
+      grid-template-columns: minmax(0, 25fr) minmax(0, 29fr);
+      column-gap: clamp(20px, calc(100cqw - 704px), 50px);
+    }
+
+    .about-copy .desktop-break { display: revert; }
+  }
+}
+
 @media (min-width: 701px) and (max-width: 960px) {
   .work-grid > .work-web { grid-column: 1 / -1; }
   .work-grid > .work-stickers { grid-column: 1 / -1; max-width: 420px; }
