@@ -95,8 +95,23 @@
 
 .contact-button:hover { text-decoration: underline; }
 
+.contact-line-return:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  margin-top: 18px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.contact-line-return:hover { background: #fbfaf644; }
+
 .sample-card:focus-visible, .sticker-play:focus-visible,
-.sticker-link:focus-visible, .contact-button:focus-visible {
+.sticker-link:focus-visible, .contact-button:focus-visible, .contact-line-return:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
